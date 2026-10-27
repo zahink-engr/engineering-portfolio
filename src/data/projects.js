@@ -86,18 +86,18 @@ export const projects = [
         "gallery": [
           {
             "image": "shinkei/nera-overview.webp",
-            "alt": "CAD assembly of the NERA visual detection module",
-            "caption": "The NERA visual detection module in CAD."
+            "alt": "NERA CAD model with the camera field of view selected as a datum",
+            "caption": "The camera’s field of view selected as a datum in CAD, used to check the module geometry."
           },
           {
             "image": "shinkei/nera-collection.webp",
-            "alt": "Fish positioned on a wire support for NERA image collection",
-            "caption": "The image-collection setup."
+            "alt": "Clear image of a fish on the improved wire-rack visual detection module",
+            "caption": "A clear image of the fish on the improved wire-rack visual detection module."
           },
           {
             "image": "shinkei/nera-lighting.webp",
-            "alt": "Illuminated fish sample inside the NERA module",
-            "caption": "Checking the sample under the module lighting."
+            "alt": "Fish imaged through the original polycarbonate visual detection module",
+            "caption": "The original polycarbonate setup. Fish slime and refraction affected image clarity and made the data harder to interpret."
           }
         ]
       },
@@ -129,7 +129,7 @@ export const projects = [
       },
       {
         "title": "NERA: camera position and wire-rack design",
-        "text": "I explored wire supports in place of polycarbonate to give the cameras a more direct view of the flesh and gut cavity. The bottom camera was affected by fish slime and condensation from the spray system. Moving the camera above the fish addressed that issue and removed the need for the solenoids in that arrangement, but required a new layout and more work on side visibility. I also added a cantilevered loading channel for the upright wire rack and clamp system.",
+        "text": "I explored wire supports in place of polycarbonate to give the cameras a more direct view of the flesh and gut cavity. Fish slime and refraction through the polycarbonate affected clarity and made the images harder to interpret. The improved wire rack gave us a clearer bottom view. I also worked on a top-camera layout and added a cantilevered loading channel for the upright wire rack and clamp system.",
         "gallery": [
           {
             "image": "shinkei/nera-wire-rack.webp",
@@ -138,34 +138,34 @@ export const projects = [
           },
           {
             "image": "shinkei/nera-view-clear.webp",
-            "alt": "Fish sample viewed through the NERA support arrangement",
-            "caption": "One of the imaging views used to assess visibility."
+            "alt": "Bottom view of a fish on the improved wire-rack setup",
+            "caption": "Bottom view with the new wire rack, which improved image clarity."
           },
           {
             "image": "shinkei/nera-view-fog.webp",
-            "alt": "Hazy camera image of a fish sample in NERA",
-            "caption": "A visibility issue seen during testing."
+            "alt": "Bottom-camera view showing poor visibility of the fish",
+            "caption": "The bottom-view visibility issue we were working to resolve."
           }
         ]
       },
       {
         "title": "NERA: support height and clamp iterations",
-        "text": "With the fish centered in the machine, the dorsal region was difficult to see. I tested changes to the support-beam height and worked on the clamp layout. The first clamp design left too little room for the flesh, and fish in rigor tended to close in the top-camera orientation. These photos and CAD views show the iterations I worked through.",
+        "text": "The side view showed that the dorsal fin was difficult to see, so I changed the height specifications of the sheet-metal supports. A separate issue was the flesh flap folding over the area we wanted to image. That motivated the clamp mechanism to hold it open. The photos below show both problems, followed by the CAD iterations.",
         "gallery": [
           {
             "image": "shinkei/nera-clamp.webp",
-            "alt": "Fish sample held in the NERA clamp and wire rack",
-            "caption": "Testing how the clamp held the sample."
+            "alt": "Side view of a fish showing the dorsal-fin visibility constraint",
+            "caption": "This side view showed why the support height needed to change. I adjusted the sheet-metal support geometry to improve dorsal-fin visibility."
           },
           {
             "image": "shinkei/nera-height.webp",
-            "alt": "Fish sample positioned beneath the NERA lighting and support beams",
-            "caption": "Testing the support layout and sample position."
+            "alt": "Fish with a flap folded over the area to be imaged",
+            "caption": "The folded flap that motivated the clamp mechanism: we needed to hold it open for imaging."
           },
           {
             "image": "shinkei/nera-side-view.webp",
-            "alt": "End view through the NERA support assembly",
-            "caption": "Checking the side view through the supports."
+            "alt": "Loading view of the fish showing the same folded-flap issue",
+            "caption": "The same folded-flap issue seen from the loading side, showing why we needed the clamp."
           },
           {
             "image": "shinkei/nera-layout.webp",
