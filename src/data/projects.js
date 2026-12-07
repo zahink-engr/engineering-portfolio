@@ -372,11 +372,6 @@ export const projects = [
         "note": "Borosilicate is a candidate, not a validated optical solution. Other window materials would need their own thermal, mechanical, and spectral suitability checks."
       },
       {
-        "title": "What I’m looking for in a Purdue lab",
-        "text": "I’d like to develop this into a supervised research project at Purdue. I can bring the mechanical design, fabrication work, and the proposed sensing/control architecture. I’m looking for a faculty mentor to help refine the research questions and experimental design, and a lab with relevant measurement equipment or collaborators for HSI, colorimetry, or Agtron access. I’d love to talk with people working in process control, food science, sensing, or machine vision.",
-        "note": "Current stage: parts of the structure are welded. The drive, electrical system, heated trials, dataset, and models still need to be built and validated. The research questions above are proposals, not completed findings."
-      },
-      {
         "title": "The mechanical layout",
         "text": "The current plan uses a cantilevered drum with both bearings behind the roast chamber on a cold-side structural plate. That leaves the front plate available for the doors, probes, and viewing window. A belt-driven motor stays outside the hot zone, and a separate tray handles cooling. The shaft, bearing spacing, and supports still need load and deflection checks.",
         "diagram": true,
