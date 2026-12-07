@@ -287,17 +287,17 @@ export const projects = [
     "slug": "coffee-roaster",
     "number": "02",
     "title": "Automated coffee roaster",
-    "subtitle": "An instrumented research platform",
-    "category": "MACHINE DESIGN / SENSING / CONTROLS",
+    "subtitle": "Multimodal sensing and adaptive control for small-batch coffee roasting",
+    "category": "RESEARCH PLAN / MULTIMODAL SENSING / ADAPTIVE CONTROL",
     "period": "Independent project · In progress",
     "status": "Mechanical fabrication underway",
     "visual": "roaster",
     "image": "coffee-roaster/mechanical-structure-progress.webp",
     "alt": "Roaster mechanical structure and separate panels arranged on a workshop bench",
     "coverCaption": "Mechanical structure during fabrication, with separate panels on the bench. Work in progress.",
-    "summary": "I’m building a small drum roaster to record what happens during a roast and compare it with the finished coffee.",
+    "summary": "I’m developing a small-batch roaster to study whether sound, process sensors, and computer vision can predict roast outcomes and guide adaptive control.",
     "role": "Independent project developer; structural welding",
-    "team": "Personal interdisciplinary research project",
+    "team": "Independent project; seeking a Purdue research lab and faculty mentor",
     "tools": [
       "Fusion 360 / mechanical layout",
       "Welding",
@@ -305,11 +305,76 @@ export const projects = [
       "Python / data analysis",
       "Sensor integration planning"
     ],
-    "intro": "Working with coffee at Keurig Dr Pepper made me curious about how small changes during roasting show up in the cup. I’m building this roaster so I can measure more of those changes myself. I’ve started welding the structure; the electronics, heating system, and data collection are still being planned.",
+    "intro": "This started with a question: could a small-batch roaster adjust to biological variation in the beans, instead of relying on the same settings for every batch? My first idea was to listen to the roast. I wanted to use the sound of cracking to help predict when to change the settings, taking on some of the listening and checking a person normally does. That idea grew into a multimodal sensing experiment, with computer vision as a later addition. I’m building the roaster around the measurements I want to make.",
     "sections": [
       {
-        "title": "What I want to measure",
-        "text": "The idea is to log temperature, drum speed, sound, humidity-related signals, and power during the roast, then compare them with the finished beans. I’d like to see which measurements help predict roast color and, eventually, how the coffee tastes. First I need a machine that can roast repeatably."
+        "title": "Why I want to study this",
+        "text": "My coffee-processing and sensory work at Keurig Dr Pepper made me interested in how variation in the starting beans carries through to the finished roast. I want to investigate that at a small sample scale, with a nominal 150 g batch. The research question is whether measurements taken during roasting can help a controller respond to that variation and reach a more consistent, measurable outcome. This is a proposed study; I haven’t demonstrated that improvement yet."
+      },
+      {
+        "title": "Starting with sound",
+        "text": "The acoustic idea is the starting point: record the roast, identify crack events, and ask whether their timing and acoustic features help estimate roast progression or predict the finished result. I’d first test whether I can distinguish those events from the blower, drum, and bean-motion noise. Then I’d compare a temperature-only model with one that also uses audio. Detecting a crack after it happens and predicting when an adjustment will be useful are separate questions, so I want to evaluate both."
+      },
+      {
+        "title": "The experiment I want to build",
+        "text": "The roaster is the platform for a repeatable assay: a defined roasting and measurement procedure that links each batch’s starting conditions, sensor history, control settings, and finished-bean measurements. I want to develop that procedure before treating the data as a training set.",
+        "steps": [
+          [
+            "Develop the assay",
+            "Define batch preparation, sensor calibration, sampling, roast procedure, cooling, and finished-bean measurement. Record bean lot, starting mass and available moisture information, along with the initial conditions."
+          ],
+          [
+            "Collect paired data",
+            "Log temperature, crack audio, airflow, humidity-related signals, vibration, drum RPM, heater commands and power. Add synchronized camera data once the optical setup is characterized. Pair every roast with its finished-bean measurements."
+          ],
+          [
+            "Train and test predictions",
+            "Predict defined roast outcomes from the in-process data. Compare temperature-only, temperature-plus-audio, and broader multimodal models to find out what each measurement adds."
+          ],
+          [
+            "Evaluate adaptive control",
+            "First test predictions without changing the roast. Then compare a bounded sensor-informed control strategy with a fixed-profile baseline, using the finished beans to judge the result."
+          ]
+        ],
+        "stepsStatus": "PROPOSED STUDY"
+      },
+      {
+        "title": "Measuring the finished beans",
+        "text": "I’d like to use hyperspectral imaging (HSI) to quantify the finished beans and compare those measurements with the model’s predictions and the control settings used during the roast. The spectral features, sample preparation, illumination, and reference measurements would be defined with a lab mentor. If I can get access to an Agtron instrument, I’d also collect paired roast-color readings. HSI and Agtron would be separate measurements; I would not label an HSI-derived result as an Agtron value without establishing that relationship.",
+        "note": "Access to HSI and Agtron is not confirmed. Colorimetry or diffuse-reflectance measurements could support an initial study, depending on available equipment. Optical measurements alone would not establish sensory quality; any claim about taste would need a separate sensory study."
+      },
+      {
+        "title": "How I’d judge the results",
+        "text": "I’d use repeated roasts to measure repeatability and prediction error against the chosen finished-bean targets. Train/test splits would keep entire roasts separate, so frames or time samples from one roast cannot appear on both sides. Testing on held-out bean lots would be a further check of whether a model generalizes beyond the beans it learned from. For control trials, I’d compare fixed-profile and adaptive runs across comparable lots and starting conditions, looking at target error and roast-to-roast variation. The final study design and sample count would be set with the lab."
+      },
+      {
+        "title": "Computer vision changes the machine design",
+        "text": "As the idea grew, I wanted to add a view of the beans: could changes in appearance and tumbling improve the estimate of roast state, or help decide when to adjust drum speed? That adds a mechanical constraint. The camera needs protection from the hot, dirty roast environment, so I’m planning around a viewing window, controlled lighting, a protected camera mount, and an air purge. Those features need space in the front plate and affect the sightline, rather than being something I can simply attach at the end."
+      },
+      {
+        "title": "A research question in the viewing window",
+        "text": "I’m also interested in the measurement error introduced by imaging through borosilicate glass or another transparent amorphous material. Does the window change CV accuracy compared with a direct view, and does that difference change as the window heats, expands, or becomes fouled? I don’t yet know whether thermal expansion would have a meaningful effect. I’d want to separate it from reflections, changes in transmission, focus, lighting, and deposits on the glass.",
+        "steps": [
+          [
+            "Establish a direct-view reference",
+            "Image the same targets and bean samples with and without a clean window in a controlled bench setup, keeping camera settings, geometry, and lighting fixed. This avoids exposing the camera to the roast chamber."
+          ],
+          [
+            "Vary the window condition",
+            "Compare baseline and controlled heated-window conditions, then assess fouling separately. Record window temperature and geometry; isolating expansion itself would need additional measurement rather than assuming it caused any change."
+          ],
+          [
+            "Measure the effect on the model",
+            "Compare image/color differences, tracking or segmentation error, and downstream roast-outcome prediction error. Test whether calibration or a model trained on windowed images reduces the difference."
+          ]
+        ],
+        "stepsStatus": "PROPOSED OPTICAL STUDY",
+        "note": "Borosilicate is a candidate, not a validated optical solution. Other window materials would need their own thermal, mechanical, and spectral suitability checks."
+      },
+      {
+        "title": "What I’m looking for in a Purdue lab",
+        "text": "I’d like to develop this into a supervised research project at Purdue. I can bring the mechanical design, fabrication work, and the proposed sensing/control architecture. I’m looking for a faculty mentor to help refine the research questions and experimental design, and a lab with relevant measurement equipment or collaborators for HSI, colorimetry, or Agtron access. I’d love to talk with people working in process control, food science, sensing, or machine vision.",
+        "note": "Current stage: parts of the structure are welded. The drive, electrical system, heated trials, dataset, and models still need to be built and validated. The research questions above are proposals, not completed findings."
       },
       {
         "title": "The mechanical layout",
@@ -435,7 +500,7 @@ export const projects = [
         "text": "These are target rates, not measured performance. I’ll use Teensy timestamps, buffer the high-rate channels, and verify sensor timing and calibration before collecting a research dataset. Heater duty multiplied by voltage is not power; any power estimate needs a defined electrical model and comparison with measurements."
       },
       {
-        "title": "Adding a camera",
+        "title": "Planned camera hardware",
         "text": "Vision is planned for V2. I’m considering an OV9782-class color global-shutter USB module, with manual exposure and white balance to verify on the actual module. A steady LED ring, borosilicate window, and ambient-air purge upstream of the heater should make the view more repeatable. A monochrome camera is still an option for motion tracking, but it would mean dropping color measurements. The laptop will process the images and send bounded RPM requests through the Teensy."
       },
       {
@@ -467,10 +532,6 @@ export const projects = [
             "Camera, steady lighting, sight glass and purge; later models and optional door automation."
           ]
         ]
-      },
-      {
-        "title": "Checking the finished roast",
-        "text": "I’m looking at objective colorimetry or diffuse reflectance as an initial way to measure the finished beans. Agtron is still a possible later reference, but I would need paired measurements to calibrate against it. I haven’t completed roast trials or validated a prediction model yet."
       },
       {
         "title": "Decisions still open",
