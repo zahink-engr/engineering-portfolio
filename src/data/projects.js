@@ -125,6 +125,16 @@ export const projects = [
             "alt": "NERA enclosure panel with a circular opening",
             "caption": "Working on the enclosure."
           }
+        ],
+        "videos": [
+          {
+            "path": "shinkei/wiring",
+            "caption": "Wiring at the Shinkei workbench."
+          },
+          {
+            "path": "shinkei/riveting",
+            "caption": "Riveting sheet metal in the shop."
+          }
         ]
       },
       {
@@ -206,6 +216,12 @@ export const projects = [
             "alt": "Hands fitting a bracket against the rigor system plate",
             "caption": "Checking the fit during assembly."
           }
+        ],
+        "videos": [
+          {
+            "path": "shinkei/rigor-build",
+            "caption": "Working inside the rigor mortis tracking setup."
+          }
         ]
       },
       {
@@ -279,7 +295,20 @@ export const projects = [
       },
       {
         "title": "What I took away",
-        "text": "I loved getting to work across mechanical design, experimental equipment, and software in the same internship. I built experience with NX, sheet metal, fabrication, food-safe design, and research procedures, and got to see how those pieces come together on the actual machines."
+        "text": "I loved getting to work across mechanical design, experimental equipment, and software in the same internship. I built experience with NX, sheet metal, fabrication, food-safe design, and research procedures, and got to see how those pieces come together on the actual machines.",
+        "videos": [
+          {
+            "path": "shinkei/atp",
+            "caption": "A closer look at the robot during ATP testing."
+          }
+        ],
+        "gallery": [
+          {
+            "image": "shinkei/fish.webp",
+            "alt": "Zahin holding a fish above a turquoise tank at Shinkei",
+            "caption": "Me and one of the fish at Shinkei."
+          }
+        ]
       }
     ]
   },
@@ -288,16 +317,16 @@ export const projects = [
     "number": "02",
     "title": "Automated coffee roaster",
     "subtitle": "Multimodal sensing and adaptive control for small-batch coffee roasting",
-    "category": "RESEARCH PLAN / MULTIMODAL SENSING / ADAPTIVE CONTROL",
+    "category": "PROTOTYPE / MULTIMODAL SENSING / ADAPTIVE CONTROL",
     "period": "Independent project · In progress",
-    "status": "Mechanical fabrication underway",
+    "status": "Working prototype · Next up, camera calibration",
     "visual": "roaster",
     "image": "coffee-roaster/mechanical-structure-progress.webp",
     "alt": "Roaster mechanical structure and separate panels arranged on a workshop bench",
-    "coverCaption": "Mechanical structure during fabrication, with separate panels on the bench. Work in progress.",
-    "summary": "I’m developing a small-batch roaster to study whether sound, process sensors, and computer vision can predict roast outcomes and guide adaptive control.",
-    "role": "Independent project developer; structural welding",
-    "team": "Independent project; seeking a Purdue research lab and faculty mentor",
+    "coverCaption": "The frame and panels during fabrication.",
+    "summary": "I built a small drum roaster that can roast coffee. Next I want to see how accurately a camera can track the beans through a hot glass window.",
+    "role": "Mechanical design, welding and prototyping",
+    "team": "Independent project",
     "tools": [
       "Fusion 360 / mechanical layout",
       "Welding",
@@ -305,15 +334,25 @@ export const projects = [
       "Python / data analysis",
       "Sensor integration planning"
     ],
-    "intro": "This started with a question: could a small-batch roaster adjust to biological variation in the beans, instead of relying on the same settings for every batch? My first idea was to listen to the roast. I wanted to use the sound of cracking to help predict when to change the settings, taking on some of the listening and checking a person normally does. That idea grew into a multimodal sensing experiment, with computer vision as a later addition. I’m building the roaster around the measurements I want to make.",
+    "intro": "I can roast coffee on my prototype now! The part I’m most curious about is how to tell what’s happening to the beans as they tumble. I started with the idea of listening for cracks to adjust the roast. Now I’d like to see what a camera can tell me, too.",
     "sections": [
       {
-        "title": "Why I want to study this",
-        "text": "My coffee-processing and sensory work at Keurig Dr Pepper made me interested in how variation in the starting beans carries through to the finished roast. I want to investigate that at a small sample scale, with a nominal 150 g batch. The research question is whether measurements taken during roasting can help a controller respond to that variation and reach a more consistent, measurable outcome. This is a proposed study; I haven’t demonstrated that improvement yet."
+        "title": "The first working roaster",
+        "text": "Here’s a batch turning in the drum, along with a look inside the electronics enclosure. My next purchase is a borosilicate window so I can test the camera on the bench before I design its mount.",
+        "videos": [
+          {
+            "path": "coffee-roaster/drum",
+            "caption": "Coffee beans tumbling in the running prototype."
+          },
+          {
+            "path": "coffee-roaster/enclosure",
+            "caption": "The power supply and control components laid out in the enclosure."
+          }
+        ]
       },
       {
         "title": "Starting with sound",
-        "text": "The acoustic idea is the starting point: record the roast, identify crack events, and ask whether their timing and acoustic features help estimate roast progression or predict the finished result. I’d first test whether I can distinguish those events from the blower, drum, and bean-motion noise. Then I’d compare a temperature-only model with one that also uses audio. Detecting a crack after it happens and predicting when an adjustment will be useful are separate questions, so I want to evaluate both."
+        "text": "At Keurig I got interested in how differences between lots of beans show up in the cup. Could I get more consistent results from a 150 g sample roast if the machine adjusted to what it heard? I’d start by separating the sound of cracking beans from the blower and drum, then compare predictions from temperature alone with predictions that include audio."
       },
       {
         "title": "The experiment I want to build",
@@ -352,27 +391,45 @@ export const projects = [
         "text": "As the idea grew, I wanted to add a view of the beans: could changes in appearance and tumbling improve the estimate of roast state, or help decide when to adjust drum speed? That adds a mechanical constraint. The camera needs protection from the hot, dirty roast environment, so I’m planning around a viewing window, controlled lighting, a protected camera mount, and an air purge. Those features need space in the front plate and affect the sightline, rather than being something I can simply attach at the end."
       },
       {
-        "title": "A research question in the viewing window",
-        "text": "I’m also interested in the measurement error introduced by imaging through borosilicate glass or another transparent amorphous material. Does the window change CV accuracy compared with a direct view, and does that difference change as the window heats, expands, or becomes fouled? I don’t yet know whether thermal expansion would have a meaningful effect. I’d want to separate it from reflections, changes in transmission, focus, lighting, and deposits on the glass.",
+        "title": "Does a hot window change what the camera sees?",
+        "text": "If a bean appears to move a few pixels, how much of that motion is real? I want to start with something that can’t move. I’ll put a printed grid where the beans would be in a bench setup and watch what happens to the corners of each square as the glass warms up.",
         "steps": [
           [
-            "Establish a direct-view reference",
-            "Image the same targets and bean samples with and without a clean window in a controlled bench setup, keeping camera settings, geometry, and lighting fixed. This avoids exposing the camera to the roast chamber."
+            "Measure the window’s effect",
+            "With the camera, focus and lighting fixed, I’ll photograph the grid directly, then through clean borosilicate at room temperature. I’ll repeat at several depths to cover the space the beans move through."
           ],
           [
-            "Vary the window condition",
-            "Compare baseline and controlled heated-window conditions, then assess fouling separately. Record window temperature and geometry; isolating expansion itself would need additional measurement rather than assuming it caused any change."
+            "Track the drift",
+            "I’ll log window temperature through repeated heating and cooling cycles. A consistent shift in the grid might be correctable. Frame-to-frame shimmer, camera drift and movement in the mount could also affect the result, so I’ll check a fixed reference outside the window."
           ],
           [
-            "Measure the effect on the model",
-            "Compare image/color differences, tracking or segmentation error, and downstream roast-outcome prediction error. Test whether calibration or a model trained on windowed images reduces the difference."
+            "Test a correction",
+            "For a uniformly heated, freely expanding pane, I’ll start with thickness d(T) ≈ d₀[1 + α(T − T₀)], using the expansion coefficient α for the glass I buy. I’ll test that in a flat-window refraction model, then add a temperature-dependent refractive index."
+          ],
+          [
+            "Check whether it helps",
+            "On heating cycles I’ve kept out of calibration, I’ll compare grid error in pixels for a room-temperature calibration, a thickness correction and the full model. Then I’ll repeat with stationary beans to see whether the correction improves tracking enough to use."
           ]
         ],
         "stepsStatus": "PROPOSED OPTICAL STUDY",
-        "note": "Borosilicate is a candidate, not a validated optical solution. Other window materials would need their own thermal, mechanical, and spectral suitability checks."
+        "note": "Borosilicate is a candidate, not a validated optical solution. Other window materials would need their own thermal, mechanical, and spectral suitability checks.",
+        "references": [
+          {
+            "label": "Agrawal et al. — Calibrating a camera through flat refracting layers",
+            "url": "https://merl.com/publications/TR2012-047"
+          },
+          {
+            "label": "Measuring refractive index and its temperature dependence in BK7 and fused silica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27556983/"
+          },
+          {
+            "label": "SCHOTT — Thermal properties of BOROFLOAT 33, a candidate window glass",
+            "url": "https://www.schott.com/en-us/products/borofloat-p1000314/technical-details"
+          }
+        ]
       },
       {
-        "title": "The mechanical layout",
+        "title": "Design targets for the instrumented roaster",
         "text": "The current plan uses a cantilevered drum with both bearings behind the roast chamber on a cold-side structural plate. That leaves the front plate available for the doors, probes, and viewing window. A belt-driven motor stays outside the hot zone, and a separate tray handles cooling. The shaft, bearing spacing, and supports still need load and deflection checks.",
         "diagram": true,
         "facts": [
@@ -392,11 +449,17 @@ export const projects = [
         "note": "These are current design targets. Motor torque, fits, bearing temperatures, and final dimensions still need checking."
       },
       {
-        "title": "Fabrication so far",
-        "text": "I’ve welded parts of the mechanical structure. These photos show that work and the panels during fabrication. The assembled drum drive and heated roast tests are still ahead of me.",
+        "title": "Welding the frame",
+        "text": "I practiced welding on tubing and used what I learned to weld parts of the roaster frame.",
         "image": "coffee-roaster/structural-welding-detail.webp",
         "alt": "Zahin welding a joint in the roaster structure",
-        "caption": "Welding the roaster structure."
+        "caption": "Welding the roaster structure.",
+        "videos": [
+          {
+            "path": "coffee-roaster/welding",
+            "caption": "Welding practice on square tubing. The clip contains bright flashes."
+          }
+        ]
       },
       {
         "title": "Control and logging plan",
@@ -450,7 +513,7 @@ export const projects = [
             "Manual charge/dump doors first. Separate cooling blower, grate, and chaff collection. Servos and their 6 V supply are deferred."
           ]
         ],
-        "text": "These are tentative selections from my October 2026 electrical review. I’m buying in stages, starting with rotation and low-voltage controls. The heater, blower, motor, probe fittings, and control-box parts all affect the CAD layout."
+        "text": "These are the tentative parts from my October 2026 plan for the instrumented build. The heater, blower, motor, probe fittings and control box all affect the layout."
       },
       {
         "title": "Sensor list",
@@ -496,15 +559,15 @@ export const projects = [
       },
       {
         "title": "Planned camera hardware",
-        "text": "Vision is planned for V2. I’m considering an OV9782-class color global-shutter USB module, with manual exposure and white balance to verify on the actual module. A steady LED ring, borosilicate window, and ambient-air purge upstream of the heater should make the view more repeatable. A monochrome camera is still an option for motion tracking, but it would mean dropping color measurements. The laptop will process the images and send bounded RPM requests through the Teensy."
+        "text": "I’ll test the window on the bench before integrating vision into the controls. I’m considering an OV9782-class color global-shutter USB module, with manual exposure and white balance to verify on the actual module. A steady LED ring, borosilicate window, and ambient-air purge upstream of the heater should make the view more repeatable. A monochrome camera is still an option for motion tracking, but it would mean dropping color measurements. The laptop will process the images and send bounded RPM requests through the Teensy."
       },
       {
         "title": "Cooling and chaff",
         "text": "The roast exhaust and cooling tray each need their own chaff collector. After a roast, beans will drop onto a perforated tray with a separate blower drawing air through the bed and a trap protecting its inlet. I’m also reserving room for smoke ducting and cleaning access; the extra back-pressure needs to be included in blower selection."
       },
       {
-        "title": "Building and buying in stages",
-        "text": "The first milestone is still rotation without heat. I’ll add each subsystem once I can test it, rather than buy the whole instrument at once.",
+        "title": "Original build plan",
+        "text": "This is how I broke down the instrumented design. The prototype can roast beans now. I’m working on the window experiment separately while I decide which sensors to integrate.",
         "steps": [
           [
             "V0 — rotation",

@@ -157,3 +157,5 @@ tbody th { width: 36%; font-weight: 600; } td { color: var(--muted); }
   footer { grid-template-columns: auto 1fr auto; }footer p { grid-column: auto; grid-row: auto; text-align: center; }
 }
 @media print { :root { color-scheme: light; --bg: white; --surface: white; --text: black; --muted: #333; --line: #777; --green: #333; --accent: #333; }.site-header,.contents,footer,.next-project { display: none; }.wrap { width: 100%; }.case-body { display: block; }.case-section { break-inside: avoid; } }
+
+.evidence-gallery video { display: block; width: 100%; max-height: 60vh; background: #181715; }
