@@ -3,17 +3,17 @@ export const projects = [
     "slug": "shinkei-systems",
     "number": "01",
     "title": "Shinkei Systems",
-    "subtitle": "Mechanical systems for fish-quality research",
+    "subtitle": "Robotic test systems for fish-quality research",
     "category": "ROBOTICS / MECHANICAL DESIGN / EXPERIMENTATION",
-    "period": "Summer 2026",
+    "period": "May – August 2026",
     "status": "Internship",
     "visual": "shinkei",
     "image": "shinkei/rigor-mechanical-assembly.webp",
     "alt": "Exploded CAD view of the rigor mortis system shelf and supporting mechanical components",
     "coverCaption": "Rigor mortis system: mechanical assembly shown in my summer 2026 internship presentation.",
-    "summary": "I worked on texture analysis, hyperspectral imaging, NERA computer vision, and rigor mortis tracking.",
-    "role": "R&D / Quality Mechanical Engineering Intern",
-    "team": "Shinkei engineering and research team; improvements to existing systems",
+    "summary": "I designed and built an automated rigor mortis test system, redesigned the NERA fish-detection module, and set up hyperspectral imaging and texture analysis.",
+    "role": "R&D Mechanical Engineering Intern",
+    "team": "Shinkei engineering and research team",
     "tools": [
       "Siemens NX",
       "Sheet metal",
@@ -22,7 +22,7 @@ export const projects = [
       "Hyperspectral imaging",
       "Serial data acquisition"
     ],
-    "intro": "At Shinkei, I worked on equipment for studying fish quality and on the NERA computer-vision module. I got to take these projects through CAD, assembly, testing, and software development. Here are the systems I worked on!",
+    "intro": "At Shinkei, I designed and built a new automated system for studying rigor mortis, redesigned the NERA fish-detection module, and set up equipment for measuring fish quality. I got to take these projects through CAD, assembly, testing, and software development. Here are the systems I worked on!",
     "sections": [
       {
         "title": "TPA analyser: custom procurement and commissioning",
@@ -68,21 +68,21 @@ export const projects = [
       },
       {
         "title": "HSI: commissioning and workflow optimization",
-        "text": "I commissioned the Resonon hyperspectral imager and worked on the acquisition settings and workflow. I also worked on a pilot study exploring the relationship between fish spoilage and spectral data. This brought the equipment setup and experimental work together.",
+        "text": "I commissioned the Resonon hyperspectral imager and worked on the acquisition settings and workflow. I also designed a pilot study relating spectral data to fish spoilage. This brought the equipment setup and experimental work together.",
         "image": "shinkei/hsi-texture-lab.webp",
         "alt": "Resonon hyperspectral imaging apparatus and texture-analysis equipment on a laboratory bench",
         "caption": "The HSI and texture-analysis equipment after setup in the lab."
       },
       {
         "title": "HSI: pilot-study acquisition",
-        "text": "These initial scans helped me refine the imaging workflow for the spoilage-correlation pilot study. The view below shows the acquisition software; it is not a final correlation result.",
+        "text": "These initial scans helped me refine the imaging workflow for the spoilage-correlation pilot study. The view below shows the acquisition software; it is not a final correlation result. I also helped train a vision model on more than 500 fish images from R&D and the processing plant, to compare with the hyperspectral data.",
         "image": "shinkei/hyperspectral-imaging-setup.webp",
         "alt": "Hyperspectral acquisition software displaying a fish sample and an RGB pixel-index plot",
         "caption": "An initial scan in the HSI software. The RGB pixel-index plot shown here is not a calibrated spectral result."
       },
       {
         "title": "NERA: visual detection module",
-        "text": "I worked on the design, fabrication, installation, and deployment of the NERA computer-vision module, along with hardware and software troubleshooting. A big part of the work was making sure the cameras could see the fish clearly in the actual operating environment.",
+        "text": "I redesigned the fish-detection module of NERA, a seafood-processing robot, in Siemens NX, using 316 stainless-steel supports. The new design improved image clarity, cleanability, and data consistency. I also worked on fabrication, installation, deployment, and testing, along with hardware and software troubleshooting. A big part of the work was making sure the cameras could see the fish clearly in the actual operating environment.",
         "gallery": [
           {
             "image": "shinkei/nera-overview.webp",
@@ -195,8 +195,22 @@ export const projects = [
         ]
       },
       {
-        "title": "Rigor mortis: from CAD to the machine",
-        "text": "I changed the limit-switch brackets so we could adjust the starting positions to make the setup easier to adjust. I also worked on the mechanical structure and HMI mount. These are the CAD views and some of the hands-on fitting work behind those changes.",
+        "title": "Rigor mortis: designing a new automated system",
+        "text": "I designed and built a new automated, refrigerated robotic test system to characterize rigor mortis in sablefish (black cod). It replaced an earlier setup that was less automated and had an entirely different design. The new system monitors 18 fish at a time in two 9-fish comparison groups and runs experiments lasting 90–200 hours. I designed the mechanical structure, the HMI mount, and limit-switch brackets that let us adjust the starting positions. These are some of the CAD views and the hands-on fitting work.",
+        "facts": [
+          [
+            "18 fish",
+            "Monitored at a time"
+          ],
+          [
+            "2 × 9",
+            "Comparison groups"
+          ],
+          [
+            "90–200 h",
+            "Automated experiments"
+          ]
+        ],
         "image": "shinkei/adjustable-limit-switch-bracket.webp",
         "alt": "Siemens NX view of an adjustable limit-switch bracket attached to a support member",
         "caption": "The adjustable limit-switch bracket in NX.",
@@ -226,7 +240,7 @@ export const projects = [
       },
       {
         "title": "Rigor mortis: controls and reliability",
-        "text": "Most of the fixes were in the run script: camera-health checks, starting-position and detection checks, overactuation limits, and logs that made troubleshooting much easier. I also worked through inconsistent pinout wiring, camera calibration, automatic uploads, and the two-Pi setup. A KVM switch let us control both computers from one screen.",
+        "text": "To run for days at a time, the system needed reliable controls. Two Raspberry Pis run the linear actuators, limit switches, and cameras. I built camera-health checks, starting-position and detection checks, overactuation limits, and logs into the run script, which made troubleshooting much easier. I also worked through the wiring, camera calibration, and automatic uploads. A KVM switch let us control both computers from one screen.",
         "table": [
           [
             "Adjustable switch positions",
@@ -266,7 +280,7 @@ export const projects = [
       },
       {
         "title": "Rigor mortis: tracking the fish",
-        "text": "I overhauled the run and analysis scripts to turn the camera images into measurements we could review. The workflow corrects fisheye distortion, tracks the markers with SAM 2.1, and flags detections that look unusual. Someone can then accept or exclude those detections before the plots and measurements are finalized.",
+        "text": "I developed the run and analysis scripts for the new system to turn the camera images into measurements we could review. Tracking how far the markers move lets us estimate how rigor progresses, as an indicator of pre-mortem stress. The workflow corrects fisheye distortion, tracks the markers with SAM 2.1, and flags detections that look unusual. Someone can then accept or exclude those detections before the plots and measurements are finalized.",
         "steps": [
           [
             "Acquire & prepare",
@@ -673,7 +687,7 @@ export const projects = [
     "title": "Modular coffee degassing system",
     "subtitle": "A lab-scale model for process decisions",
     "category": "KDP / EXPERIMENTAL EQUIPMENT",
-    "period": "Keurig Dr Pepper · Rotation II",
+    "period": "Keurig Dr Pepper · Co-op",
     "status": "Lab-scale validation",
     "visual": "degassing",
     "image": "kdp-degassing/modular-silo.webp",
@@ -719,7 +733,7 @@ export const projects = [
       },
       {
         "title": "Testing it (and a connected project)",
-        "text": "I validated the modular silo at lab scale and used finished-package pressure comparisons as part of the validation work. Fun fact: I also led the project for that assay! It used the pressure tester I co-designed with the R&D Process Engineering team, which has its own project page here."
+        "text": "I tested 100 g and 500 g batches and compared silo geometry and venting to see how scale affected the results. I validated the modular silo at lab scale and used finished-package pressure comparisons as part of the validation work. Fun fact: I also led the project for that assay! It used the pressure tester I co-designed with the R&D Process Engineering team, which has its own project page here."
       },
       {
         "title": "What we decided to change",
@@ -774,7 +788,7 @@ export const projects = [
       },
       {
         "title": "What we measured",
-        "text": "The assay compared package pressure against local barometric pressure and the chamber pressure used during testing. That gave the team a way to compare finished goods across sites and account for the conditions around the package."
+        "text": "The assay compared package pressure against local barometric pressure and the chamber pressure used during testing. That gave the team a way to compare finished goods across sites and account for the conditions around the package. I also led a one-week assay of residual CO₂ release in sealed K-Cups."
       },
       {
         "title": "How we used it",
@@ -931,13 +945,13 @@ export const projects = [
     "title": "Indigo extraction at Ourobio",
     "subtitle": "Recovering pigment from fermentation biomass",
     "category": "OUROBIO / SEPARATIONS / ANALYTICAL METHODS",
-    "period": "Summer 2024",
+    "period": "May – August 2024",
     "status": "Internship research",
     "image": "ourobio/dmso-separation.webp",
     "alt": "Blue indigo solutions above light-colored biomass pellets in centrifuge tubes",
     "coverCaption": "Indigo in solution after separating the biomass during DMSO extraction trials.",
     "summary": "I worked on measuring and extracting indigo pigment from fermentation biomass, then getting it into a dry, cleaner product.",
-    "role": "Quantification method development and extraction experiments",
+    "role": "Research & Development Engineering Intern; quantification method and extraction development",
     "team": "Ourobio research and development team",
     "tools": [
       "Chromatography / PDA detection",
