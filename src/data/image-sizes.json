@@ -202,5 +202,21 @@
   "shinkei/nera-cad-side.webp": [
     640,
     284
+  ],
+  "coffee-roaster/cad-assembly.webp": [
+    838,
+    645
+  ],
+  "coffee-roaster/cad-frame-drum.webp": [
+    906,
+    697
+  ],
+  "coffee-roaster/cad-belt-drive.webp": [
+    949,
+    730
+  ],
+  "coffee-roaster/cad-drum-interior.webp": [
+    933,
+    718
   ]
 }

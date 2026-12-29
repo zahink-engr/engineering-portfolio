@@ -316,15 +316,15 @@ export const projects = [
     "slug": "coffee-roaster",
     "number": "02",
     "title": "Automated coffee roaster",
-    "subtitle": "Multimodal sensing and adaptive control for small-batch coffee roasting",
-    "category": "PROTOTYPE / MULTIMODAL SENSING / ADAPTIVE CONTROL",
+    "subtitle": "An electronically controlled drum roaster, with sensing and data collection next",
+    "category": "PROOF OF CONCEPT / MECHANICAL DESIGN / ELECTRONIC CONTROL",
     "period": "Independent project · In progress",
-    "status": "Working prototype · Next up, camera calibration",
+    "status": "Proof of concept built · Sensing and data collection next",
     "visual": "roaster",
     "image": "coffee-roaster/mechanical-structure-progress.webp",
     "alt": "Roaster mechanical structure and separate panels arranged on a workshop bench",
     "coverCaption": "The frame and panels during fabrication.",
-    "summary": "I built a small drum roaster that can roast coffee. Next I want to see how accurately a camera can track the beans through a hot glass window.",
+    "summary": "I designed and built a small drum roaster that I can control with electronics. This version is the proof of concept. Sensing and data collection come next.",
     "role": "Mechanical design, welding and prototyping",
     "team": "Independent project",
     "tools": [
@@ -334,11 +334,11 @@ export const projects = [
       "Python / data analysis",
       "Sensor integration planning"
     ],
-    "intro": "I can roast coffee on my prototype now! The part I’m most curious about is how to tell what’s happening to the beans as they tumble. I started with the idea of listening for cracks to adjust the roast. Now I’d like to see what a camera can tell me, too.",
+    "intro": "I can roast coffee on my prototype now! This first version proves that I can build a roaster and control it with electronics. It doesn’t have computer vision or multimodal sensing yet. Those come next, because the part I’m most curious about is how to tell what’s happening to the beans as they tumble.",
     "sections": [
       {
         "title": "The first working roaster",
-        "text": "Here’s a batch turning in the drum, along with a look inside the electronics enclosure. My next purchase is a borosilicate window so I can test the camera on the bench before I design its mount.",
+        "text": "Here’s a batch turning in the drum, along with a look inside the electronics enclosure.",
         "videos": [
           {
             "path": "coffee-roaster/drum",
@@ -348,6 +348,58 @@ export const projects = [
             "path": "coffee-roaster/enclosure",
             "caption": "The power supply and control components laid out in the enclosure."
           }
+        ]
+      },
+      {
+        "title": "The CAD model",
+        "text": "This is the proof of concept I built, modeled in Fusion 360. The drum sits inside an arched housing, with the bean hopper, viewing window and discharge chute at the front and the drive at the back. Open any view to see it at full size.",
+        "gallery": [
+          {
+            "image": "coffee-roaster/cad-assembly.webp",
+            "alt": "CAD model of the assembled coffee roaster with hopper, viewing window, discharge chute, housing and levelling feet",
+            "caption": "The full assembly, with the hopper, viewing window and discharge chute at the front."
+          },
+          {
+            "image": "coffee-roaster/cad-frame-drum.webp",
+            "alt": "CAD model of the coffee roaster with its outer housing hidden, showing the arches, tie bars and roast chamber",
+            "caption": "Outer housing hidden to show the roast chamber and the tie bars joining the front and rear arches."
+          },
+          {
+            "image": "coffee-roaster/cad-belt-drive.webp",
+            "alt": "CAD view of the motor, belt and pulley on the rear arch of the coffee roaster",
+            "caption": "The belt drive, with the motor mounted behind the rear arch. The blue outline is the selected rear cover panel."
+          },
+          {
+            "image": "coffee-roaster/cad-drum-interior.webp",
+            "alt": "CAD view into the roaster drum with the front plate hidden, showing the vanes and perforated rear disk",
+            "caption": "Looking into the drum with the front plate hidden. The curved vanes and perforated rear disk are visible inside."
+          }
+        ]
+      },
+      {
+        "title": "What’s built and what comes next",
+        "text": "The proof of concept is the platform for the sensing work. Everything about sensors, cameras, data collection and adaptive control in the sections below is planned, not part of the current machine.",
+        "tableHeaders": [
+          "Stage",
+          "What it covers"
+        ],
+        "table": [
+          [
+            "Built: proof of concept",
+            "A working drum roaster with electronic control and a polycarbonate viewing window. No computer vision or multimodal sensing."
+          ],
+          [
+            "Next: window swap",
+            "Replace the polycarbonate window with borosilicate, starting with bench tests of how the hot glass affects a camera’s view."
+          ],
+          [
+            "Next: sensing and data collection",
+            "Add the sensors and synchronized logging, then the camera, and collect data from repeated roasts."
+          ],
+          [
+            "Later: adaptive control",
+            "Use that data to test whether sensor-informed control improves on a fixed roast profile."
+          ]
         ]
       },
       {
@@ -387,7 +439,7 @@ export const projects = [
         "text": "I’d use repeated roasts to measure repeatability and prediction error against the chosen finished-bean targets. Train/test splits would keep entire roasts separate, so frames or time samples from one roast cannot appear on both sides. Testing on held-out bean lots would be a further check of whether a model generalizes beyond the beans it learned from. For control trials, I’d compare fixed-profile and adaptive runs across comparable lots and starting conditions, looking at target error and roast-to-roast variation. The final study design and sample count would be set with the lab."
       },
       {
-        "title": "Computer vision changes the machine design",
+        "title": "Planning for computer vision",
         "text": "As the idea grew, I wanted to add a view of the beans: could changes in appearance and tumbling improve the estimate of roast state, or help decide when to adjust drum speed? That adds a mechanical constraint. The camera needs protection from the hot, dirty roast environment, so I’m planning around a viewing window, controlled lighting, a protected camera mount, and an air purge. Those features need space in the front plate and affect the sightline, rather than being something I can simply attach at the end."
       },
       {
@@ -516,7 +568,7 @@ export const projects = [
         "text": "These are the tentative parts from my October 2026 plan for the instrumented build. The heater, blower, motor, probe fittings and control box all affect the layout."
       },
       {
-        "title": "Sensor list",
+        "title": "Planned sensors",
         "tableHeaders": [
           "Measurement",
           "Planned hardware"
@@ -562,7 +614,7 @@ export const projects = [
         "text": "I’ll test the window on the bench before integrating vision into the controls. I’m considering an OV9782-class color global-shutter USB module, with manual exposure and white balance to verify on the actual module. A steady LED ring, borosilicate window, and ambient-air purge upstream of the heater should make the view more repeatable. A monochrome camera is still an option for motion tracking, but it would mean dropping color measurements. The laptop will process the images and send bounded RPM requests through the Teensy."
       },
       {
-        "title": "Cooling and chaff",
+        "title": "Planned cooling and chaff handling",
         "text": "The roast exhaust and cooling tray each need their own chaff collector. After a roast, beans will drop onto a perforated tray with a separate blower drawing air through the bed and a trap protecting its inlet. I’m also reserving room for smoke ducting and cleaning access; the extra back-pressure needs to be included in blower selection."
       },
       {
